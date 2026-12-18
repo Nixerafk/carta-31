@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Laura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bloqueado">
+    <!-- Pantalla del sobre -->
+    <div class="inicio" id="inicio">
+      <p class="inicio-pregunta">¿Quieres abrirla?</p>
+
+      <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir la carta">
+        <div class="sobre-fondo"></div>
+        <div class="papel-dentro">Para Laura</div>
+        <div class="sobre-frente"></div>
+        <div class="solapa"></div>
+
+        <div class="lazo">
+          <div class="lazo-banda"></div>
+
+          <svg class="lazo-svg" viewBox="0 0 200 150" aria-hidden="true">
+            <defs>
+              <linearGradient id="raso" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#c24d5a" />
+                <stop offset=".45" stop-color="#9c2f3b" />
+                <stop offset="1" stop-color="#6e1f2b" />
+              </linearGradient>
+              <linearGradient id="rasoInterior" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#5e1a24" />
+                <stop offset="1" stop-color="#8a2835" />
+              </linearGradient>
+              <linearGradient id="rasoCola" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#a83645" />
+                <stop offset=".5" stop-color="#b8404d" />
+                <stop offset="1" stop-color="#7d2330" />
+              </linearGradient>
+            </defs>
+
+            <!-- Colas -->
+            <g class="cola cola-izq">
+              <g transform="translate(97 54) rotate(22)">
+                <path d="M-10 0 L10 0 L13 66 L0 54 L-13 66 Z" fill="url(#rasoCola)" />
+                <path
+                  d="M-2 4 L-1 50"
+                  stroke="rgba(255,255,255,.25)"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+              </g>
+            </g>
+            <g class="cola cola-der">
+              <g transform="translate(103 54) rotate(-22)">
+                <path d="M-10 0 L10 0 L13 66 L0 54 L-13 66 Z" fill="url(#rasoCola)" />
+                <path
+                  d="M-2 4 L-1 50"
+                  stroke="rgba(255,255,255,.25)"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+              </g>
+            </g>
+
+            <!-- Lazadas -->
+            <g class="lazada lazada-izq">
+              <path d="M94 48 C74 6 10 -2 8 38 C6 76 62 70 94 54 Z" fill="url(#raso)" />
+              <path
+                d="M92 49 C72 18 30 14 26 38 C24 60 62 60 92 53 Z"
+                fill="url(#rasoInterior)"
+                opacity=".6"
+              />
+              <path
+                d="M88 43 C70 20 40 16 30 31"
+                stroke="rgba(255,255,255,.4)"
+                stroke-width="2"
+                fill="none"
+                stroke-linecap="round"
+              />
+            </g>
+            <g class="lazada lazada-der">
+              <g transform="translate(200 0) scale(-1 1)">
+                <path d="M94 48 C74 6 10 -2 8 38 C6 76 62 70 94 54 Z" fill="url(#raso)" />
+                <path
+                  d="M92 49 C72 18 30 14 26 38 C24 60 62 60 92 53 Z"
+                  fill="url(#rasoInterior)"
+                  opacity=".6"
+                />
+                <path
+                  d="M88 43 C70 20 40 16 30 31"
+                  stroke="rgba(255,255,255,.4)"
+                  stroke-width="2"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </g>
+            </g>
+
+            <!-- Nudo -->
+            <g class="nudo">
+              <rect x="88" y="39" width="24" height="22" rx="8" fill="url(#raso)" />
+              <path
+                d="M93 45 C98 41 104 41 108 45"
+                stroke="rgba(255,255,255,.4)"
+                stroke-width="2"
+                fill="none"
+                stroke-linecap="round"
+              />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <p class="inicio-pista">Toca el sobre</p>
+    </div>
+
+    <!-- Música -->
+    <audio id="musica" src="musica/contigo.mp3" loop preload="auto"></audio>
+    <button class="sonido" id="sonido" aria-label="Activar o silenciar la música">♪</button>
+
+    <!-- Nieve -->
+    <div class="nieve" id="nieve"></div>
+
+    <!-- Carta larga -->
+    <section class="seccion">
+      <article class="carta">
+        <p class="fecha reveal">31 de diciembre</p>
+        <p class="de-para reveal">De Guille <span>para</span> Laura</p>
+
+        <p class="parrafo reveal">Escribe aquí tu primer párrafo.</p>
+
+        <div class="separador reveal">❄</div>
+
+        <p class="parrafo reveal">Escribe aquí tu segundo párrafo.</p>
+
+        <!-- Cosas que le gustan -->
+        <div class="gusto reveal">
+          <span class="gusto-icono">☕</span>
+          <div>
+            <h3>Título de la cosa que le gusta</h3>
+            <p>Una frase corta tuya.</p>
+          </div>
+        </div>
+
+        <div class="gusto reveal">
+          <span class="gusto-icono">🎵</span>
+          <div>
+            <h3>Otra cosa que le gusta</h3>
+            <p>Otra frase corta tuya.</p>
+          </div>
+        </div>
+
+        <div class="separador reveal">❄</div>
+
+        <p class="parrafo reveal">Escribe aquí otro párrafo.</p>
+
+        <p class="firma reveal">— Guille</p>
+      </article>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
