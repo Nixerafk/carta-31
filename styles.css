@@ -337,7 +337,7 @@ body.bloqueado {
   padding: 5rem 1.2rem 6rem;
 }
 .carta {
-  background: var(--papel);
+  background: rgba(255, 253, 249, 0.52); /* translúcido: deja ver el ramo del fondo */
   max-width: 560px;
   width: 100%;
   padding: 3rem 2rem;
@@ -408,51 +408,22 @@ body.bloqueado {
   font-style: italic;
 }
 
-/* ========== RAMO DE ROSAS (pantalla de puntos) ========== */
-.escena {
-  position: relative;
-  margin: 2.8rem -2rem;
-  padding: 1.6rem 1rem 1.4rem;
-  background: #060706;
-  border-radius: 4px;
-  text-align: center;
-  overflow: hidden;
-  cursor: pointer;
-}
-.escena canvas {
-  display: block;
-  width: 100%;
-  max-width: 440px;
-  height: auto;
-  margin: 0 auto;
-}
-.escena::after {
-  /* líneas de pantalla antigua */
-  content: '';
-  position: absolute;
+/* ========== RAMO DE ROSAS (fondo fijo) ========== */
+.fondo-ramo {
+  position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
   pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px);
-}
-.escena-texto {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 0.6rem;
-  color: #f2efe9;
   opacity: 0;
-  transition: opacity 2.2s ease;
+  transition: opacity 2s ease;
 }
-.escena-texto em {
-  font-size: 1.05rem;
-  letter-spacing: 0.1em;
-}
-.escena-texto span {
-  font-size: 1.7rem;
-  letter-spacing: 0.08em;
-}
-.escena.listo .escena-texto {
+.fondo-ramo.activo {
   opacity: 0.95;
+}
+.marcador {
+  height: 1px;
 }
 
 /* Aparición al deslizar */

@@ -123,6 +123,9 @@
     <audio id="musica" src="musica/contigo.mp3" loop preload="auto"></audio>
     <button class="sonido" id="sonido" aria-label="Activar o silenciar la música">♪</button>
 
+    <!-- Ramo de rosas del fondo -->
+    <canvas class="fondo-ramo" id="fondo-ramo"></canvas>
+
     <!-- Nieve -->
     <div class="nieve" id="nieve"></div>
 
@@ -138,11 +141,8 @@
 
         <p class="parrafo reveal">Escribe aquí tu segundo párrafo.</p>
 
-        <!-- Ramo de rosas animado (puntos) -->
-        <div class="escena reveal" id="escena-ramo">
-          <canvas></canvas>
-          <p class="escena-texto"><em>para</em><span>Laura</span></p>
-        </div>
+        <!-- Aquí empieza el ramo de rosas del fondo (mueve esta línea donde quieras) -->
+        <div id="marcador-ramo" class="marcador"></div>
 
         <!-- Cosas que le gustan -->
         <div class="gusto reveal">
