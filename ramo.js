@@ -18,6 +18,7 @@
   const T_FIN = 9.2; // fin de la animación
   const T_DISOLVER = 12,
     DUR_DISOLVER = 3;
+  const MARGEN_MINIMO = 170; // px libres a cada lado de la carta para poner un ramo a cada lado
   // -------------------------------------
 
   const W = 160,
@@ -26,7 +27,8 @@
   fuente.width = W;
   fuente.height = H;
   const fx = fuente.getContext('2d', { willReadFrequently: true });
-  let S = 3; // tamaño de cada punto en pantalla
+  let S = 3,
+    TAM = 2; // tamaño de cada punto en pantalla
 
   // ---------- utilidades ----------
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -267,16 +269,20 @@
           const yy = Math.floor(g.y) - k;
           if (yy < 0 || yy >= filas) continue;
           ctx.globalAlpha = (1 - k / g.largo) * 0.6;
-          ctx.fillRect(g.x * S + S * 0.25, yy * S, S * 0.5, S - 1);
+          ctx.fillRect(
+            Math.round(g.x * S + S * 0.25),
+            Math.round(yy * S),
+            Math.max(1, Math.round(S * 0.5)),
+            TAM,
+          );
         }
       });
       ctx.globalAlpha = 1;
     }
 
-    // ramo: centrado y pegado abajo
-    const ox = Math.floor((lienzo.width - W * S) / 2);
-    const oy = lienzo.height - H * S + 6 * S;
+    // puntos del ramo (se calculan una vez y se dibujan en cada posición)
     const d = DISOLVER_AL_FINAL ? clamp((t - T_DISOLVER) / DUR_DISOLVER) : 0;
+    const celdas = [];
     for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
         const i = (y * W + x) * 4;
@@ -290,8 +296,18 @@
           py -= d * (10 + hash(x + 7, y) * 50);
         }
         const br = 1 + r * 0.18;
-        ctx.fillStyle = `rgb(${Math.min(255, datos[i] * br) | 0},${Math.min(255, datos[i + 1] * br) | 0},${Math.min(255, datos[i + 2] * br) | 0})`;
-        ctx.fillRect(ox + px * S + 0.5, oy + py * S + 0.5, S - 1, S - 1);
+        celdas.push(
+          px,
+          py,
+          `rgb(${Math.min(255, datos[i] * br) | 0},${Math.min(255, datos[i + 1] * br) | 0},${Math.min(255, datos[i + 2] * br) | 0})`,
+        );
+      }
+    }
+    for (const pos of posiciones) {
+      for (let k = 0; k < celdas.length; k += 3) {
+        const px = pos.espejo ? W - 1 - celdas[k] : celdas[k];
+        ctx.fillStyle = celdas[k + 2];
+        ctx.fillRect(pos.ox + Math.round(px * S), pos.oy + Math.round(celdas[k + 1] * S), TAM, TAM);
       }
     }
   }
@@ -300,6 +316,7 @@
   let iniciado = false,
     corriendo = false,
     tUltimo = 0;
+  let posiciones = [{ ox: 0, oy: 0, espejo: false }];
 
   function preparar() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -307,10 +324,34 @@
     const ch = lienzo.clientHeight || window.innerHeight;
     lienzo.width = Math.round(cw * dpr);
     lienzo.height = Math.round(ch * dpr);
-    const lado = Math.min(cw * 1.05, ch * 1.0, 900); // tamaño del ramo en pantalla
-    S = Math.max(2, Math.round((lado * dpr) / W));
+
+    // ¿Cuánto sitio queda a cada lado de la carta?
+    const carta = document.querySelector('.carta');
+    const anchoCarta = carta ? carta.getBoundingClientRect().width : 560;
+    const margen = (cw - anchoCarta) / 2;
+    const aLosLados = margen >= MARGEN_MINIMO; // pantalla ancha: un ramo a cada lado
+
+    const lado = aLosLados
+      ? Math.min(margen * 1.4, ch * 0.9, 700) // tamaño de cada ramo lateral (parte queda bajo el papel)
+      : Math.min(cw * 1.05, ch * 1.0, 900); // un solo ramo detrás de la carta
+    S = (lado * dpr) / W;
+    S = S >= 3 ? Math.round(S) : Math.max(1.2, S); // con ramos pequeños, los puntos se afinan
+    TAM = Math.max(1, Math.round(S - (S >= 3 ? 1 : 0.35)));
     columnas = Math.floor(lienzo.width / S);
     filas = Math.floor(lienzo.height / S);
+
+    const oy = lienzo.height - H * S + 6 * S; // pegado abajo
+    if (aLosLados) {
+      const centro = Math.max(margen / 2, lado * 0.4); // que no se salga de la pantalla
+      const izq = centro * dpr,
+        der = (cw - centro) * dpr;
+      posiciones = [
+        { ox: Math.round(izq - (W * S) / 2), oy, espejo: false },
+        { ox: Math.round(der - (W * S) / 2), oy, espejo: true }, // el de la derecha, en espejo
+      ];
+    } else {
+      posiciones = [{ ox: Math.floor((lienzo.width - W * S) / 2), oy, espejo: false }];
+    }
   }
 
   function reproducir() {
