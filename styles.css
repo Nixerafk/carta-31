@@ -22,6 +22,7 @@ body {
   color: var(--texto);
   font-family: 'Cormorant Garamond', serif;
   overflow-x: hidden;
+  position: relative;
 }
 body.bloqueado {
   overflow: hidden;
@@ -408,12 +409,13 @@ body.bloqueado {
   font-style: italic;
 }
 
-/* ========== RAMO DE ROSAS (fondo fijo) ========== */
+/* ========== RAMO DE ROSAS (se queda arriba) Y ENREDADERA ========== */
 .fondo-ramo {
-  position: fixed;
-  inset: 0;
+  position: absolute; /* se queda en su sitio: al bajar, el ramo sube con la página */
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
   z-index: 0;
   pointer-events: none;
   opacity: 0;
@@ -421,6 +423,16 @@ body.bloqueado {
 }
 .fondo-ramo.activo {
   opacity: 0.95;
+}
+.capa-enredadera {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.tramo {
+  position: absolute;
 }
 .marcador {
   height: 1px;
