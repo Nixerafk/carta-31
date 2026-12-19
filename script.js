@@ -63,14 +63,21 @@ function abrirSobre() {
   // 5. Sube la carta
   setTimeout(() => sobre.classList.add('sale'), 4000);
 
-  // 6. Desaparece el sobre y aparece la carta larga
+  // 6. Desaparece el sobre y estallan las flores
   setTimeout(() => {
     sobre.classList.add('final');
-    inicio.classList.add('oculto');
-    document.body.classList.remove('bloqueado');
-    window.scrollTo(0, 0);
     botonSonido.classList.add('activo');
-    iniciarReveal();
+
+    Flores.iniciar({
+      // Cuando las flores se difuminan, aparece la carta
+      alMostrarCarta: () => {
+        inicio.classList.add('oculto');
+        document.body.classList.remove('bloqueado');
+        window.scrollTo(0, 0);
+        iniciarReveal();
+        window.dispatchEvent(new Event('carta-lista')); // avisa al ramo de rosas
+      },
+    });
   }, 5400);
 }
 
