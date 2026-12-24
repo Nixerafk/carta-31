@@ -97,16 +97,16 @@ botonSonido.addEventListener('click', () => {
   }
 });
 
-// Nieve suave
+// Nieve suave (cae de forma continua)
 const contenedor = document.getElementById('nieve');
-for (let i = 0; i < 40; i++) {
+for (let i = 0; i < 55; i++) {
   const copo = document.createElement('div');
   copo.className = 'copo';
   const tamano = Math.random() * 4 + 2;
   copo.style.width = tamano + 'px';
   copo.style.height = tamano + 'px';
   copo.style.left = Math.random() * 100 + 'vw';
-  copo.style.animationDuration = Math.random() * 8 + 8 + 's';
-  copo.style.animationDelay = Math.random() * -15 + 's';
+  copo.style.animationDuration = Math.random() * 10 + 10 + 's'; // más lento
+  copo.style.animationDelay = Math.random() * -20 + 's';
   contenedor.appendChild(copo);
 }

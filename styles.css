@@ -451,24 +451,29 @@ body.bloqueado {
   transform: translateY(0);
 }
 
-/* Nieve */
+/* ========== NIEVE (ajustada) ========== */
 .nieve {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 1;
+  overflow: hidden;
 }
 .copo {
   position: absolute;
-  top: -10px;
+  top: -20px;
   background: #fff;
   border-radius: 50%;
-  opacity: 0.8;
+  opacity: 0.75;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
   animation: caer linear infinite;
+  will-change: transform;
 }
 @keyframes caer {
+  from {
+    transform: translateY(-20px);
+  }
   to {
-    transform: translateY(105vh);
+    transform: translateY(110vh);
   }
 }
